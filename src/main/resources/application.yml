@@ -1,0 +1,22 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: springai-demo05
+  ai:
+    openai:
+      # 全局连接配置（语音/聊天/向量等模型都会读取）
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      api-key: ${OPENAI_API_KEY} # 读环境变量
+      embedding:
+        options:
+          # 向量模型名
+          model: text-embedding-v4
+          # 向量维度
+          dimensions: 1024
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: debug
+    cn.king: debug
